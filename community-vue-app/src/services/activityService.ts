@@ -1,14 +1,15 @@
 import api from './api'
+import { logger } from './logger'
 import type { Activity, ActivityQueryParams, ActivityCreateData, PaginatedResponse, ApiResponse } from '@/types'
 
 export const activityService = {
   // 获取活动列表
-  async getActivities(params?: ActivityQueryParams): Promise<PaginatedResponse<Activity>> {
+  async getActivities(params: ActivityQueryParams): Promise<PaginatedResponse<Activity>> {
     try {
       const response = await api.get<ApiResponse<PaginatedResponse<Activity>>>('/v1/activities', { params })
       return response.data.data
     } catch (error) {
-      console.error('Error fetching activities:', error)
+      logger.error('Error fetching activities:', error)
       throw new Error('获取活动列表失败')
     }
   },
@@ -19,7 +20,7 @@ export const activityService = {
       const response = await api.get<ApiResponse<Activity>>(`/v1/activities/${id}`)
       return response.data.data
     } catch (error) {
-      console.error('Error fetching activity detail:', error)
+      logger.error('Error fetching activity detail:', error)
       throw new Error('获取活动详情失败')
     }
   },
@@ -30,7 +31,7 @@ export const activityService = {
       const response = await api.post<ApiResponse<Activity>>('/v1/activities/create', data)
       return response.data.data
     } catch (error) {
-      console.error('Error creating activity:', error)
+      logger.error('Error creating activity:', error)
       throw new Error('创建活动失败')
     }
   },
@@ -41,7 +42,7 @@ export const activityService = {
       const response = await api.put<ApiResponse<Activity>>(`/v1/activities/${id}`, data)
       return response.data.data
     } catch (error) {
-      console.error('Error updating activity:', error)
+      logger.error('Error updating activity:', error)
       throw new Error('更新活动失败')
     }
   },
@@ -51,7 +52,7 @@ export const activityService = {
     try {
       await api.delete<ApiResponse<void>>(`/v1/activities/${id}`)
     } catch (error) {
-      console.error('Error deleting activity:', error)
+      logger.error('Error deleting activity:', error)
       throw new Error('删除活动失败')
     }
   },
@@ -63,9 +64,9 @@ export const activityService = {
     contactInfo: {
       name: string
       phone: string
-      email?: string
+      email: string
     }
-    remark?: string
+    remark: string
   }): Promise<any> {
     try {
       const response = await api.post<ApiResponse<any>>(
@@ -74,7 +75,7 @@ export const activityService = {
       )
       return response.data.data
     } catch (error) {
-      console.error('Error registering activity:', error)
+      logger.error('Error registering activity:', error)
       throw new Error('预约活动失败')
     }
   },
@@ -86,16 +87,16 @@ export const activityService = {
         `/v1/activities/${activityId}/registrations/${registrationId}`
       )
     } catch (error) {
-      console.error('Error canceling registration:', error)
+      logger.error('Error canceling registration:', error)
       throw new Error('取消预约失败')
     }
   },
 
   // 获取我的预约
-  async getMyRegistrations(params?: {
-    page?: number
-    size?: number
-    status?: string
+  async getMyRegistrations(params: {
+    page: number
+    size: number
+    status: string
   }): Promise<PaginatedResponse<any>> {
     try {
       const response = await api.get<ApiResponse<PaginatedResponse<any>>>(
@@ -104,15 +105,15 @@ export const activityService = {
       )
       return response.data.data
     } catch (error) {
-      console.error('Error fetching my registrations:', error)
+      logger.error('Error fetching my registrations:', error)
       throw new Error('获取我的预约失败')
     }
   },
 
-  // 获取活动参与者列表
-  async getActivityParticipants(activityId: string, params?: {
-    page?: number
-    size?: number
+  // 获取活动参与者列�
+  async getActivityParticipants(activityId: string, params: {
+    page: number
+    size: number
   }): Promise<PaginatedResponse<any>> {
     try {
       const response = await api.get<ApiResponse<PaginatedResponse<any>>>(
@@ -121,13 +122,13 @@ export const activityService = {
       )
       return response.data.data
     } catch (error) {
-      console.error('Error fetching activity participants:', error)
-      throw new Error('获取活动参与者失败')
+      logger.error('Error fetching activity participants:', error)
+      throw new Error('获取活动参与者失�)
     }
   },
 
   // 搜索活动
-  async searchActivities(keyword: string, params?: ActivityQueryParams): Promise<PaginatedResponse<Activity>> {
+  async searchActivities(keyword: string, params: ActivityQueryParams): Promise<PaginatedResponse<Activity>> {
     try {
       const response = await api.get<ApiResponse<PaginatedResponse<Activity>>>(
         '/v1/activities/search',
@@ -140,7 +141,7 @@ export const activityService = {
       )
       return response.data.data
     } catch (error) {
-      console.error('Error searching activities:', error)
+      logger.error('Error searching activities:', error)
       throw new Error('搜索活动失败')
     }
   },
@@ -154,7 +155,7 @@ export const activityService = {
       )
       return response.data.data
     } catch (error) {
-      console.error('Error fetching popular activities:', error)
+      logger.error('Error fetching popular activities:', error)
       throw new Error('获取热门活动失败')
     }
   },
@@ -168,7 +169,7 @@ export const activityService = {
       )
       return response.data.data
     } catch (error) {
-      console.error('Error fetching recommended activities:', error)
+      logger.error('Error fetching recommended activities:', error)
       throw new Error('获取推荐活动失败')
     }
   },
@@ -177,7 +178,7 @@ export const activityService = {
   async submitReview(activityId: string, reviewData: {
     rating: number
     comment: string
-    images?: string[]
+    images: string[]
   }): Promise<any> {
     try {
       const response = await api.post<ApiResponse<any>>(
@@ -186,16 +187,16 @@ export const activityService = {
       )
       return response.data.data
     } catch (error) {
-      console.error('Error submitting review:', error)
+      logger.error('Error submitting review:', error)
       throw new Error('提交评价失败')
     }
   },
 
   // 获取活动评价列表
-  async getActivityReviews(activityId: string, params?: {
-    page?: number
-    size?: number
-    sort?: 'latest' | 'rating'
+  async getActivityReviews(activityId: string, params: {
+    page: number
+    size: number
+    sort: 'latest' | 'rating'
   }): Promise<PaginatedResponse<any>> {
     try {
       const response = await api.get<ApiResponse<PaginatedResponse<any>>>(
@@ -204,15 +205,15 @@ export const activityService = {
       )
       return response.data.data
     } catch (error) {
-      console.error('Error fetching activity reviews:', error)
+      logger.error('Error fetching activity reviews:', error)
       throw new Error('获取活动评价失败')
     }
   },
 
   // 获取我的评价
-  async getMyReviews(params?: {
-    page?: number
-    size?: number
+  async getMyReviews(params: {
+    page: number
+    size: number
   }): Promise<PaginatedResponse<any>> {
     try {
       const response = await api.get<ApiResponse<PaginatedResponse<any>>>(
@@ -221,16 +222,16 @@ export const activityService = {
       )
       return response.data.data
     } catch (error) {
-      console.error('Error fetching my reviews:', error)
+      logger.error('Error fetching my reviews:', error)
       throw new Error('获取我的评价失败')
     }
   },
 
   // 更新评价
   async updateReview(reviewId: string, reviewData: {
-    rating?: number
-    comment?: string
-    images?: string[]
+    rating: number
+    comment: string
+    images: string[]
   }): Promise<any> {
     try {
       const response = await api.put<ApiResponse<any>>(
@@ -239,7 +240,7 @@ export const activityService = {
       )
       return response.data.data
     } catch (error) {
-      console.error('Error updating review:', error)
+      logger.error('Error updating review:', error)
       throw new Error('更新评价失败')
     }
   },
@@ -249,7 +250,7 @@ export const activityService = {
     try {
       await api.delete<ApiResponse<void>>(`/v1/activity-reviews/${reviewId}`)
     } catch (error) {
-      console.error('Error deleting review:', error)
+      logger.error('Error deleting review:', error)
       throw new Error('删除评价失败')
     }
   },
@@ -267,29 +268,29 @@ export const activityService = {
       )
       return response.data.data
     } catch (error) {
-      console.error('Error fetching activity stats:', error)
+      logger.error('Error fetching activity stats:', error)
       throw new Error('获取活动统计数据失败')
     }
   },
 
-  // 获取用户参与的活动
+  // 获取用户参与的活�
   async getUserActivities(userId: string): Promise<Activity[]> {
     try {
       const response = await api.get<ApiResponse<Activity[]>>(`/v1/users/${userId}/activities`)
       return response.data.data
     } catch (error) {
-      console.error('Error fetching user activities:', error)
+      logger.error('Error fetching user activities:', error)
       throw new Error('获取用户活动失败')
     }
   },
 
-  // 获取用户收藏的活动
+  // 获取用户收藏的活�
   async getUserFavorites(userId: string): Promise<Activity[]> {
     try {
       const response = await api.get<ApiResponse<Activity[]>>(`/v1/users/${userId}/favorites`)
       return response.data.data
     } catch (error) {
-      console.error('Error fetching user favorites:', error)
+      logger.error('Error fetching user favorites:', error)
       throw new Error('获取用户收藏失败')
     }
   }

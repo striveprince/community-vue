@@ -26,37 +26,37 @@ export const notificationService = {
     type?: string
     isRead?: boolean
   }): Promise<ApiResponse<PaginatedResponse<Notification>>> {
-    const response = await api.get('/notifications', { params })
+    const response = await api.get('/v1/notifications', { params })
     return response.data
   },
 
   // 标记通知为已读
   async markAsRead(notificationId: string): Promise<ApiResponse<void>> {
-    const response = await api.put(`/notifications/${notificationId}/read`)
+    const response = await api.put(`/v1/notifications/${notificationId}/read`)
     return response.data
   },
 
-  // 标记所有通知为已读
+  // 标记所有极通知为已读
   async markAllAsRead(): Promise<ApiResponse<void>> {
-    const response = await api.put('/notifications/read-all')
+    const response = await api.put('/v1/notifications/read-all')
     return response.data
   },
 
   // 删除通知
   async deleteNotification(notificationId: string): Promise<ApiResponse<void>> {
-    const response = await api.delete(`/notifications/${notificationId}`)
+    const response = await api.delete(`/v1/notifications/${notificationId}`)
     return response.data
   },
 
   // 删除所有通知
   async deleteAllNotifications(): Promise<ApiResponse<void>> {
-    const response = await api.delete('/notifications')
+    const response = await api.delete('/v1/notifications')
     return response.data
   },
 
   // 获取未读通知数量
   async getUnreadCount(): Promise<ApiResponse<{ count: number }>> {
-    const response = await api.get('/notifications/unread-count')
+    const response = await api.get('/v1/notifications/unread-count')
     return response.data
   },
 
@@ -70,7 +70,7 @@ export const notificationService = {
     priority?: 'low' | 'medium' | 'high'
     expiresAt?: string
   }): Promise<ApiResponse<Notification>> {
-    const response = await api.post('/notifications', data)
+    const response = await api.post('/v1/notifications', data)
     return response.data
   }
 }

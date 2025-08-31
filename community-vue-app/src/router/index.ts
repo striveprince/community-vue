@@ -11,7 +11,7 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/login',
     name: 'login',
-    component: () => import('@/views/SimpleLoginView.vue'),
+    component: () => import('@/views/LoginView.vue'),
     meta: { requiresAuth: false }
   },
   {
@@ -25,6 +25,12 @@ const routes: RouteRecordRaw[] = [
     name: 'minimal-test',
     component: () => import('@/views/MinimalTestView.vue'),
     meta: { requiresAuth: false }
+  },
+  {
+    path: '/activities',
+    name: 'activities',
+    component: () => import('@/views/ActivitiesView.vue'),
+    meta: { requiresAuth: true }
   },
   {
     path: '/:pathMatch(.*)*',
@@ -52,7 +58,8 @@ router.beforeEach((to, from, next) => {
   if (to.meta.requiresAuth && !isLoggedIn) {
     next({ name: 'login', query: { redirect: to.fullPath } })
   } else if (to.name === 'login' && isLoggedIn) {
-    next({ name: 'home' })
+    // 如果已经登录，重定向到活动页面而不是首页
+    next({ name: 'activities' })
   } else {
     next()
   }

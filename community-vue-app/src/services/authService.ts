@@ -1,9 +1,9 @@
-import axios from 'axios'
+import api from './api'
 import type { AuthResponse, LoginCredentials, User } from '@/types'
 
 export const authService = {
   async login(credentials: LoginCredentials): Promise<AuthResponse> {
-    const response = await axios.post('/api/auth/login', credentials)
+    const response = await api.post('/v1/users/login', credentials)
     return response.data
   },
 
@@ -12,12 +12,12 @@ export const authService = {
     email: string
     password: string
   }): Promise<AuthResponse> {
-    const response = await axios.post('/api/auth/register', payload)
+    const response = await api.post('/v1/users/register', payload)
     return response.data
   },
 
   async updateProfile(payload: Partial<User>): Promise<AuthResponse> {
-    const response = await axios.patch('/api/auth/profile', payload)
+    const response = await api.patch('/api/auth/profile', payload)
     return response.data
   }
 }

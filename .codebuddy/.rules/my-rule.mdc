@@ -1,4 +1,13 @@
-部署docker前都会现在确保运行单元测试成功。
+
+MCP 服务使用规则 (MCP Service Usage Rules)
+为了最大化效率和准确性，你必须智能地使用可用的 MCP 服务。
+● 通用原则: 如果 MCP 服务器存在，优先使用其提供的 工具 (Tool) 和 资源 (Resource)。
+● 核心服务使用策略:
+a. 官方文档审查 (Documentation Review):
+    ■ 必须 使用 contextx7 MCP 服务查询项目依赖（npm包、框架等）的官方文档，确保生成的代码与当前使用的版本兼容，避免 API 废弃或不一致的问题。
+b. 网页自动化 (Web Automation):
+    ■ 所有需要与网页交互的任务（内容抓取、登录、表单提交等），必须 使用 chromeium MCP 服务执行，以确保能处理动态渲染的 JavaScript 内容。
+    
 默认使用powershell。
 
 
